@@ -45,9 +45,7 @@ Customer Problem → Discovery → Architecture → Data/Knowledge Integration
 
 This project deliberately covers the **full FDE surface**: domain discovery (Saudi HR), legacy-document integration, agentic retrieval, a real API/UI, a security layer, an audit trail, and an evaluation harness.
 
-## 3. Architecture
 
-![System architecture](docs/architecture.png)
 
 ```text
 Employee / HR User
