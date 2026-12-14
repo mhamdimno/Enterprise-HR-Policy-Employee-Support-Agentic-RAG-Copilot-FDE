@@ -17,8 +17,14 @@ The client and data are synthetic. The engineering — integration, retrieval, e
 This sits alongside **Tawseem**, my Saudi healthcare insurance-claims reconciliation project:
 👉 https://github.com/mhamdimno/tawseem
 
+Code + case study for the HR copilot:
+👉 https://github.com/mhamdimno/Enterprise-HR-Policy-Employee-Support-Agentic-RAG-Copilot-FDE
+👉 Case study: https://mhamdimno.github.io/mywebsite/projects/anmg-hr-copilot/
+
 More of my work on my site:
 👉 https://github.com/mhamdimno/mywebsite
+
+*(Attach `docs/anmg-hr-copilot-demo.mp4` — an 18-second walkthrough of a grounded answer and a blocked prompt-injection attempt.)*
 
 #FDE #ForwardDeployedEngineering #AppliedAI #AgenticRAG #LangGraph #Healthcare #SaudiArabia #AIsecurity #RAG
 
@@ -31,6 +37,9 @@ Another Saudi healthcare FDE build: an **Agentic RAG HR copilot for a fictional 
 Part of a portfolio with **Tawseem** (Saudi insurance-claims reconciliation):
 https://github.com/mhamdimno/tawseem
 
+HR copilot code: https://github.com/mhamdimno/Enterprise-HR-Policy-Employee-Support-Agentic-RAG-Copilot-FDE
+Case study: https://mhamdimno.github.io/mywebsite/projects/anmg-hr-copilot/
+
 Full portfolio: https://github.com/mhamdimno/mywebsite
 
 #FDE #AppliedAI #AgenticRAG #Saudi #Healthcare #AIsecurity
@@ -39,6 +48,9 @@ Full portfolio: https://github.com/mhamdimno/mywebsite
 
 ## Suggested first comment (links, keeps the post clean)
 
-- HR copilot repo: `<add your repo URL here>`
+- HR copilot repo: https://github.com/mhamdimno/Enterprise-HR-Policy-Employee-Support-Agentic-RAG-Copilot-FDE
+- HR copilot case study (live): https://mhamdimno.github.io/mywebsite/projects/anmg-hr-copilot/
 - Tawseem: https://github.com/mhamdimno/tawseem
 - Website / CV: https://github.com/mhamdimno/mywebsite
+- Demo video to attach: `docs/anmg-hr-copilot-demo.mp4`
+- Social image: `docs/anmg-hr-copilot-social.png`

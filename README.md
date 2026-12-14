@@ -4,6 +4,20 @@ An end-to-end **Forward Deployed Engineer (FDE)** portfolio project: an Agentic 
 
 > **Project status — read first.** **Al Noor Medical Group (ANMG)** is a fictional three-branch Saudi hospital network (Riyadh Main, Jeddah, Dammam). Every policy, employee, branch and figure here is **synthetic**. This is a self-initiated portfolio/demo project — **not** a real client, **not** production, and **not** connected to any real HR system. Any resemblance to a real organisation is coincidental.
 
+## Demo
+
+- **18-second walkthrough (MP4):** [docs/anmg-hr-copilot-demo.mp4](docs/anmg-hr-copilot-demo.mp4) — a grounded leave answer, the LangGraph trace, then a prompt-injection attempt blocked and audited.
+- **Social card (1200×630):** [docs/anmg-hr-copilot-social.png](docs/anmg-hr-copilot-social.png)
+- **Live case study:** https://mhamdimno.github.io/mywebsite/projects/anmg-hr-copilot/
+
+Regenerate the assets (deterministic, no external services):
+
+```bash
+python docs/make_social_image.py   # PNG social card
+python docs/make_demo_video.py     # MP4 demo (requires ffmpeg)
+python docs/make_cv_docx.py        # CV DOCX
+```
+
 ---
 
 ## 1. Business problem
