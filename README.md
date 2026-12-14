@@ -7,6 +7,7 @@ An end-to-end **Forward Deployed Engineer (FDE)** portfolio project: an Agentic 
 ## Demo
 
 - **18-second walkthrough (MP4):** [docs/anmg-hr-copilot-demo.mp4](docs/anmg-hr-copilot-demo.mp4) — a grounded leave answer, the LangGraph trace, then a prompt-injection attempt blocked and audited.
+- **Architecture diagram:** [docs/architecture.png](docs/architecture.png)
 - **Social card (1200×630):** [docs/anmg-hr-copilot-social.png](docs/anmg-hr-copilot-social.png)
 - **Live case study:** https://mhamdimno.github.io/mywebsite/projects/anmg-hr-copilot/
 

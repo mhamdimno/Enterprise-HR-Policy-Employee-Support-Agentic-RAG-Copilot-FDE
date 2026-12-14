@@ -30,6 +30,8 @@ The business needs an HR copilot that answers from **trusted private knowledge f
 
 A **LangGraph Agentic RAG** copilot behind a FastAPI service and a small web UI:
 
+![ANMG HR Policy Copilot architecture](architecture.png)
+
 ```text
 Question → security input guard → router
   ├─ casual chat → direct answer
