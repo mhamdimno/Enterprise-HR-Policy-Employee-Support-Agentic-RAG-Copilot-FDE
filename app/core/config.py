@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     auto_seed: bool = True
     rate_limit_per_hour: int = 40
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_backend: str = "hf"  # "hf" (torch) or "fastembed" (ONNX, low RAM)
+    fastembed_cache_dir: str = ""
+    embedding_threads: int | None = None
     openai_model: str = "gpt-4o-mini"
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"

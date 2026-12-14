@@ -11,6 +11,8 @@ services:
         value: production
       - key: QDRANT_LOCAL_PATH
         value: /tmp/qdrant
+      - key: EMBEDDING_BACKEND
+        value: fastembed
       - key: RATE_LIMIT_PER_HOUR
         value: "40"
       - key: GROQ_API_KEY

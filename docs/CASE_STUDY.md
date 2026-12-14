@@ -78,15 +78,14 @@ These are reproducible checks on synthetic data — they prove the logic and the
 
 The app ships as a production-shaped container (`Dockerfile`):
 
-- CPU-only torch, embedding model baked in, non-root user, healthcheck
+- CPU-only ONNX embeddings (same MiniLM model, 384-d) — 1.18 GB image, ~360 MB RSS
+- embedding model baked in, non-root user, healthcheck
 - embedded Qdrant with the sample KB seeded on first boot (no external DB needed)
 - per-IP rate limiting on `/api/chat`; ingestion disabled unless a strong `ADMIN_API_KEY` is set
 
-Free hosting used: **Hugging Face Spaces (Docker)** — 2 vCPU / 16 GB RAM, public URL.
-`deploy/deploy_hf.py` creates the Space and sets the API keys as secrets; a Render
-blueprint (`deploy/render.yaml`) is included as an alternative. Vercel is not
-suitable: serverless functions cannot run `torch`/`sentence-transformers` or hold
-an embedded vector index.
+Free hosting target: **Render** (`render.yaml`, Docker, free 512 MB plan). Docker
+Spaces on Hugging Face now require a PRO subscription (static Spaces stay free), and
+Vercel cannot run `torch`/ONNX embeddings or hold an embedded vector index.
 
 ## 8. Technology
 

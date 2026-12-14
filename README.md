@@ -6,10 +6,12 @@ An end-to-end **Forward Deployed Engineer (FDE)** portfolio project: an Agentic 
 
 ## Demo
 
-- **18-second walkthrough (MP4):** [docs/anmg-hr-copilot-demo.mp4](docs/anmg-hr-copilot-demo.mp4) — a grounded leave answer, the LangGraph trace, then a prompt-injection attempt blocked and audited.
 - **Architecture diagram:** [docs/architecture.png](docs/architecture.png)
+- **18-second walkthrough (MP4):** [docs/anmg-hr-copilot-demo.mp4](docs/anmg-hr-copilot-demo.mp4) — a grounded leave answer, the LangGraph trace, then a prompt-injection attempt blocked and audited.
 - **Social card (1200×630):** [docs/anmg-hr-copilot-social.png](docs/anmg-hr-copilot-social.png)
 - **Live case study:** https://mhamdimno.github.io/mywebsite/projects/anmg-hr-copilot/
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/mhamdimno/Enterprise-HR-Policy-Employee-Support-Agentic-RAG-Copilot-FDE)
 
 Regenerate the assets (deterministic, no external services):
 
@@ -213,20 +215,21 @@ Open `http://127.0.0.1:8080` (docs at `/docs`).
 ### Deploy free (Docker)
 
 The app is a stateful FastAPI service, so it needs a container host — a Vercel
-serverless function cannot run `torch` + a vector index. Ready-made free options:
+serverless function cannot run the embedding stack or hold a vector index.
 
 ```bash
-# Hugging Face Spaces (free CPU, recommended) — creates the Space and sets secrets
-hf auth login
-python deploy/deploy_hf.py
+# One-click Render blueprint (free plan, Docker)
+# https://render.com/deploy?repo=https://github.com/mhamdimno/Enterprise-HR-Policy-Employee-Support-Agentic-RAG-Copilot-FDE
 ```
 
-- **Hugging Face Spaces (Docker)** — self-contained: embedded Qdrant, sample KB seeded on boot,
-  embedding model baked into the image. See [deploy/README.md](deploy/README.md).
-- **Render** — [deploy/render.yaml](deploy/render.yaml) blueprint (free plan; 512 MB RAM is tight).
+- **Render** — [render.yaml](render.yaml): free 512 MB instance, health check, auto-deploy.
+  The slim image measures ~360 MB RSS at runtime.
+- **Hugging Face Spaces** — Docker Spaces now require PRO (static Spaces remain free);
+  `deploy/deploy_hf.py` is included for PRO accounts.
 - **Any Docker host** — `docker build -t anmg-hr-copilot .` then run on port 7860.
 
-The image is production-shaped: CPU-only torch, non-root user, healthcheck, rate-limited
+The image is production-shaped: CPU-only ONNX embeddings (same MiniLM model, 384-d,
+~290 MB instead of torch's ~560 MB), non-root user, healthcheck, rate-limited
 `/api/chat`, and ingestion disabled unless a strong `ADMIN_API_KEY` is set.
 
 ## 10. Demo scenarios

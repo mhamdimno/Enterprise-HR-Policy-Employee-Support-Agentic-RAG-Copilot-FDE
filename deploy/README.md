@@ -8,60 +8,36 @@ index), so it needs a container runtime — **not** a Vercel serverless function
 | Constraint | Vercel Hobby | This app |
 |---|---|---|
 | Runtime | Serverless functions, no Docker | Needs a long-lived container |
-| Bundle size | 250 MB unzipped | `torch` + `sentence-transformers` alone exceed it |
-| Duration | 10 s default / 60 s Hobby max | Cold start loads a 90 MB embedding model (~20–40 s) |
+| Bundle size | 250 MB unzipped | `torch` alone exceeds it (the slim image is 1.18 GB) |
+| Duration | 10 s default / 60 s Hobby max | Cold start seeds a vector index |
 | Storage | Ephemeral, read-only bundle | Embedded Qdrant needs a writable path |
-| Streaming/processes | No persistent background process | LangGraph + single-process Qdrant lock |
+| Processes | No persistent process | Single-process Qdrant lock |
 
-Vercel is great for the static case-study page (already on GitHub Pages) but
-cannot host this backend for free.
+Vercel is fine for a static case-study page (already on GitHub Pages), not this backend.
 
-## Recommended: Hugging Face Spaces (Docker, free)
+## About Hugging Face Spaces
 
-Free CPU basic Space: 2 vCPU, 16 GB RAM, public URL, Dockerfile support, secrets
-management. Embedding model is baked into the image; Qdrant runs embedded.
+Docker Spaces on the free CPU tier now require a **PRO subscription** (only static
+Spaces are free). `deploy/deploy_hf.py` is kept for PRO accounts — it creates the
+Space, uploads, and sets secrets in one command.
 
-### Option A — one command (recommended)
+## Recommended: Render (free Docker web service)
 
-```bash
-pip install -U "huggingface_hub[cli]"
-hf auth login                      # paste a token with "write" scope
-python deploy/deploy_hf.py         # creates <you>/anmg-hr-policy-copilot
-```
+`render.yaml` at the repo root is a one-click blueprint: Docker, free plan,
+health check on `/api/health`, auto-deploy on push.
 
-The script creates the Space, uploads the app, sets `GROQ_API_KEY`,
-`TAVILY_API_KEY` and a generated `ADMIN_API_KEY` as secrets, and sets
-`APP_ENV=production`, `QDRANT_LOCAL_PATH=/data/qdrant`,
-`RATE_LIMIT_PER_HOUR=40`.
+1. Open: https://render.com/deploy?repo=https://github.com/mhamdimno/Enterprise-HR-Policy-Employee-Support-Agentic-RAG-Copilot-FDE
+2. Sign in with GitHub (no card needed for the free plan).
+3. Paste `GROQ_API_KEY` and `TAVILY_API_KEY` when prompted
+   (`ADMIN_API_KEY` is generated automatically).
+4. Wait for the build (~5–8 min) and open the service URL.
 
-App URL: `https://<you>-anmg-hr-policy-copilot.hf.space`
+Free-tier behaviour: 512 MB RAM, shared CPU, sleeps after 15 min idle — the first
+request afterwards takes ~20–40 s. The measured footprint is ~360 MB, so it fits.
 
-### Option B — manual (web UI)
+## Other container hosts
 
-1. https://huggingface.co/new-space → **Docker** → blank template.
-2. Upload this repository (or run `python deploy/deploy_hf.py --skip-secrets`).
-3. Space **Settings → Variables and secrets**:
-   - `GROQ_API_KEY` (secret), `TAVILY_API_KEY` (secret), `ADMIN_API_KEY` (secret)
-   - `APP_ENV=production`, `QDRANT_LOCAL_PATH=/data/qdrant`, `RATE_LIMIT_PER_HOUR=40`
-4. The Space rebuilds automatically; first build takes ~8–15 min (torch + model).
-
-Notes:
-- Free Spaces sleep after ~48 h of inactivity; first request after sleep is slow.
-- Disk is ephemeral — the sample KB is re-indexed on boot (a few seconds).
-- Keep `RATE_LIMIT_PER_HOUR` low: the public demo shares your Groq/Tavily keys.
-
-## Alternative: Render (free web service)
-
-`deploy/render.yaml` is a ready blueprint (Docker, free plan, health check).
-
-1. Push this repo to GitHub, then https://dashboard.render.com/blueprints → **New Blueprint**.
-2. Set `GROQ_API_KEY` and `TAVILY_API_KEY` when prompted (`ADMIN_API_KEY` is generated).
-3. Free instances (512 MB RAM) may struggle with torch — upgrade to Starter if the
-   service is killed during model load. Free instances also spin down after 15 min.
-
-## Alternative: Google Cloud Run / Koyeb / Fly.io
-
-Any container host works with the root `Dockerfile`:
+Any Docker host works with the root `Dockerfile`:
 
 ```bash
 docker build -t anmg-hr-copilot .
@@ -73,14 +49,27 @@ docker run -p 7860:7860 \
 # http://localhost:7860
 ```
 
-Required env vars:
+Cloud Run (free tier, needs billing enabled), Koyeb (512 MB), Fly.io and
+Northflank all accept this image. If the host gives < 512 MB RAM, set
+`RATE_LIMIT_PER_HOUR=10` and keep `EMBEDDING_THREADS=1`.
+
+## Environment
 
 | Variable | Required | Purpose |
 |---|---|---|
 | `GROQ_API_KEY` | yes | LLM routing, grading, answers |
 | `TAVILY_API_KEY` | recommended | web fallback when the private KB is weak |
 | `ADMIN_API_KEY` | yes in production | protects `/api/ingest` |
-| `APP_ENV` | yes | `production` disables default admin key |
+| `APP_ENV` | yes | `production` disables the default admin key |
 | `QDRANT_LOCAL_PATH` | yes (self-contained) | embedded Qdrant storage path |
+| `EMBEDDING_BACKEND` | no | `fastembed` (ONNX, ~290 MB) or `hf` (torch, ~560 MB) |
 | `QDRANT_URL` | no | set to use Qdrant Cloud instead of embedded |
 | `RATE_LIMIT_PER_HOUR` | no | per-IP cap (default 40, `0` disables) |
+
+## Image notes
+
+- **Slim (default):** CPU-only ONNX embeddings (`fastembed`), same MiniLM model and
+  384 dimensions, no torch — 1.18 GB image, **~360 MB RSS**.
+- **Full:** local development uses `requirements.txt` (torch) with `EMBEDDING_BACKEND=hf`.
+- Both backends produce interchangeable vectors; re-index if you switch
+  (`python ingest_sample_kb.py --reset`).

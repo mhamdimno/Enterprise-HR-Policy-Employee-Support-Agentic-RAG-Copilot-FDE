@@ -1,5 +1,3 @@
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_openai import OpenAIEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, FieldCondition, Filter, MatchValue, VectorParams
@@ -50,6 +48,8 @@ def get_embeddings():
         if not model_name:
             raise RuntimeError("EMBEDDING_MODEL is not configured")
 
+        backend = (settings.embedding_backend or "hf").strip().lower()
+
         if model_name.lower().startswith(("text-embedding-", "text-embedding-ada")):
             if not settings.openai_api_key:
                 raise RuntimeError(
@@ -57,11 +57,24 @@ def get_embeddings():
                     "Set OPENAI_API_KEY or switch EMBEDDING_MODEL to a local model "
                     "(e.g. sentence-transformers/all-MiniLM-L6-v2)."
                 )
+            from langchain_openai import OpenAIEmbeddings
+
             _embeddings = OpenAIEmbeddings(
                 model=model_name,
                 api_key=settings.openai_api_key,
             )
+        elif backend == "fastembed":
+            # Torch-free ONNX backend: same model, same 384 dims, ~10x less RAM.
+            from app.rag.embeddings import FastEmbeddings
+
+            _embeddings = FastEmbeddings(
+                model_name=model_name,
+                cache_dir=settings.fastembed_cache_dir or None,
+                threads=settings.embedding_threads,
+            )
         else:
+            from langchain_huggingface import HuggingFaceEmbeddings
+
             _embeddings = HuggingFaceEmbeddings(
                 model_name=model_name,
                 encode_kwargs={"normalize_embeddings": True},
