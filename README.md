@@ -224,6 +224,8 @@ serverless function cannot run the embedding stack or hold a vector index.
 
 - **Render** — [render.yaml](render.yaml): free 512 MB instance, health check, auto-deploy.
   The slim image measures ~360 MB RSS at runtime.
+- **Vercel** — cannot host the backend (250 MB function limit vs ~544 MB runtime); it can
+  free-proxy to Render via rewrites ([deploy/vercel](deploy/vercel/README.md)).
 - **Hugging Face Spaces** — Docker Spaces now require PRO (static Spaces remain free);
   `deploy/deploy_hf.py` is included for PRO accounts.
 - **Any Docker host** — `docker build -t anmg-hr-copilot .` then run on port 7860.

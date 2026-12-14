@@ -35,6 +35,17 @@ health check on `/api/health`, auto-deploy on push.
 Free-tier behaviour: 512 MB RAM, shared CPU, sleeps after 15 min idle — the first
 request afterwards takes ~20–40 s. The measured footprint is ~360 MB, so it fits.
 
+## Vercel as a front door (optional)
+
+Vercel cannot host the backend (250 MB function limit vs ~544 MB runtime), but it can
+proxy to Render for free via rewrites — no function bundle involved. See
+[`deploy/vercel/`](vercel/README.md):
+
+```bash
+cd deploy/vercel && ./set-target.sh https://your-service.onrender.com
+npx vercel --prod
+```
+
 ## Other container hosts
 
 Any Docker host works with the root `Dockerfile`:
