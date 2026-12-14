@@ -1,0 +1,303 @@
+doFrom 1bfa4952909dd858b7f0acec57cab4fb20c21493 Mon Sep 17 00:00:00 2001
+From: Portfolio Update <portfolio@local>
+Date: Mon, 14 Dec 2026 14:06:31 +0200
+Subject: [PATCH] Add ANMG HR Policy Copilot to FDE portfolio and CV
+
+---
+ cv.html                             |  24 ++++
+ img/projects/anmg-hr-copilot.svg    |  32 ++++++
+ portfolioFDE.html                   |  25 ++++
+ projects/anmg-hr-copilot/index.html | 171 ++++++++++++++++++++++++++++
+ 4 files changed, 252 insertions(+)
+ create mode 100644 img/projects/anmg-hr-copilot.svg
+ create mode 100644 projects/anmg-hr-copilot/index.html
+
+diff --git a/cv.html b/cv.html
+index 9c128dc..e0edb62 100644
+--- a/cv.html
++++ b/cv.html
+@@ -480,6 +480,30 @@
+                                 <a href="projects/najm-cold-chain/index.html">Read the case study &rarr;</a>
+                             </p>
+                         </div>
++
++                        <div class="cv-project">
++                            <h3>ANMG HR Policy Copilot &mdash; Agentic RAG for a Saudi Hospital Network</h3>
++                            <div class="p-sub">Independent FDE portfolio project &middot; Saudi healthcare HR simulation &middot; 2026</div>
++                            <p>
++                                Built an end-to-end Agentic RAG copilot for the HR function of a simulated
++                                three-branch Saudi hospital network: routes employee questions, retrieves from a
++                                private Qdrant knowledge base of Saudi HR policy (leave, Eid and public holidays,
++                                GOSI, end-of-service benefits, Iqama, Nitaqat, PDPL), grades its own evidence, and
++                                falls back to web search only when internal knowledge is weak.
++                            </p>
++                            <p>
++                                <strong>Security:</strong> a dependency-free guardrail layer blocks prompt injection
++                                and secret extraction, redacts PII/secrets before data reaches a third-party LLM,
++                                screens documents at ingestion, blocks system-prompt leakage, and audits every
++                                decision. <strong>Result:</strong> 14/14 synthetic evaluation cases with zero PII
++                                leaks, plus an 8/8 guardrail test suite.
++                            </p>
++                            <p class="stack">
++                                <strong>Stack:</strong> Python, LangGraph, FastAPI, Qdrant, Groq (gpt-oss-20b),
++                                HuggingFace all-MiniLM-L6-v2, Tavily, SQLite, Docker.
++                                <a href="projects/anmg-hr-copilot/index.html">Read the case study &rarr;</a>
++                            </p>
++                        </div>
+                     </section>
+ 
+                     <section class="cv-sec">
+diff --git a/img/projects/anmg-hr-copilot.svg b/img/projects/anmg-hr-copilot.svg
+new file mode 100644
+index 0000000..3795ba0
+--- /dev/null
++++ b/img/projects/anmg-hr-copilot.svg
+@@ -0,0 +1,32 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="ANMG HR Policy Copilot — Agentic RAG for a Saudi hospital network">
++  <defs>
++    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
++      <stop offset="0" stop-color="#0b2e2a"/>
++      <stop offset="0.55" stop-color="#0f4c43"/>
++      <stop offset="1" stop-color="#0a6b5b"/>
++    </linearGradient>
++    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
++      <stop offset="0" stop-color="#34d399"/>
++      <stop offset="1" stop-color="#60a5fa"/>
++    </linearGradient>
++  </defs>
++  <rect width="1200" height="720" fill="url(#bg)"/>
++  <g opacity="0.12" fill="none" stroke="#ffffff" stroke-width="2">
++    <circle cx="1000" cy="120" r="160"/>
++    <circle cx="1000" cy="120" r="220"/>
++    <circle cx="1000" cy="120" r="280"/>
++  </g>
++  <text x="80" y="150" fill="#a7f3d0" font-family="Poppins, Arial, sans-serif" font-size="26" letter-spacing="4">FDE PORTFOLIO · SAUDI HEALTHCARE</text>
++  <text x="80" y="270" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="72" font-weight="700">ANMG HR Policy</text>
++  <text x="80" y="350" fill="url(#accent)" font-family="Poppins, Arial, sans-serif" font-size="72" font-weight="700">Copilot</text>
++  <text x="80" y="425" fill="#d1fae5" font-family="Open Sans, Arial, sans-serif" font-size="30">Agentic RAG · Qdrant · LangGraph · Groq</text>
++  <g font-family="Open Sans, Arial, sans-serif" font-size="22" fill="#ecfdf5">
++    <rect x="80" y="480" width="250" height="52" rx="26" fill="#ffffff" fill-opacity="0.10"/>
++    <text x="110" y="514">Evidence grading</text>
++    <rect x="350" y="480" width="250" height="52" rx="26" fill="#ffffff" fill-opacity="0.10"/>
++    <text x="380" y="514">PII leak layer</text>
++    <rect x="620" y="480" width="250" height="52" rx="26" fill="#ffffff" fill-opacity="0.10"/>
++    <text x="650" y="514">Audited answers</text>
++  </g>
++  <text x="80" y="660" fill="#6ee7b7" font-family="Open Sans, Arial, sans-serif" font-size="20">Synthetic demo · Al Noor Medical Group (fictional)</text>
++</svg>
+diff --git a/portfolioFDE.html b/portfolioFDE.html
+index 215307b..11d2ca6 100644
+--- a/portfolioFDE.html
++++ b/portfolioFDE.html
+@@ -192,6 +192,31 @@
+             </div>
+             <!-- Najm Cold Chain Ends -->
+ 
++            <!-- ANMG HR Copilot Starts -->
++            <div class="col-12 col-lg-7 col-xl-8 mb-30">
++                <article class="post-container">
++                    <div class="post-thumb">
++                        <a href="projects/anmg-hr-copilot/index.html" class="d-block position-relative overflow-hidden">
++                            <img src="img/projects/anmg-hr-copilot.svg" class="img-fluid" alt="ANMG HR Policy Copilot — Agentic RAG for a Saudi hospital network">
++                        </a>
++                    </div>
++                    <div class="post-content">
++                        <div class="entry-header">
++                            <h3><a href="projects/anmg-hr-copilot/index.html">ANMG HR Policy Copilot</a></h3>
++                        </div>
++                        <div class="entry-content open-sans-font">
++                            <p>
++                                An Agentic RAG HR copilot for a fictional three-branch Saudi hospital network:
++                                LangGraph routing, Qdrant retrieval, evidence grading and a web fallback — wrapped in
++                                a security layer that blocks prompt injection, masks PII before the LLM, and audits
++                                every decision. 14/14 synthetic evaluation cases, zero PII leaks.
++                            </p>
++                        </div>
++                    </div>
++                </article>
++            </div>
++            <!-- ANMG HR Copilot Ends -->
++
+             <!-- Capabilities Starts -->
+             <div class="col-12 col-lg-5 col-xl-4 mb-30">
+                 <article class="post-container">
+diff --git a/projects/anmg-hr-copilot/index.html b/projects/anmg-hr-copilot/index.html
+new file mode 100644
+index 0000000..edc2a30
+--- /dev/null
++++ b/projects/anmg-hr-copilot/index.html
+@@ -0,0 +1,171 @@
++<!DOCTYPE html>
++<html lang="en">
++
++<head>
++    <meta charset="utf-8">
++    <title>Portfolio | ANMG HR Policy Copilot</title>
++    <meta name="viewport" content="width=device-width, initial-scale=1">
++    <meta name="description" content="Agentic RAG HR policy copilot for a fictional Saudi hospital network — LangGraph, Qdrant, Groq and a PII leak-prevention layer. Synthetic FDE portfolio project.">
++
++    <!-- Template Google Fonts -->
++    <link href="https://fonts.googleapis.com/css?family=Poppins:400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
++    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,600i,700" rel="stylesheet">
++
++    <!-- Template CSS Files -->
++    <link href="../../css/bootstrap.min.css" rel="stylesheet">
++    <link href="../../css/preloader.min.css" rel="stylesheet">
++    <link href="../../css/circle.css" rel="stylesheet">
++    <link href="../../css/font-awesome.min.css" rel="stylesheet">
++    <link href="../../css/fm.revealator.jquery.min.css" rel="stylesheet">
++    <link href="../../css/style.css" rel="stylesheet">
++
++    <!-- Modernizr JS File -->
++    <script src="../../js/modernizr.custom.js"></script>
++</head>
++
++<body class="blog-post light">
++<!-- Header Starts -->
++<header class="header" id="navbar-collapse-toggle">
++    <ul class="icon-menu d-none d-lg-block revealator-slideup revealator-once revealator-delay1">
++        <li class="icon-box"><i class="fa fa-home"></i><a href="../../index.html"><h2>Home</h2></a></li>
++        <li class="icon-box"><i class="fa fa-user"></i><a href="../../about.html"><h2>About</h2></a></li>
++        <li class="icon-box"><i class="fa fa-briefcase"></i><a href="../../portfolioIOS.html"><h2>IOS</h2></a></li>
++        <li class="icon-box"><i class="fa fa-briefcase"></i><a href="../../portfolioFlutter.html"><h2>Flutter</h2></a></li>
++        <li class="icon-box"><i class="fa fa-briefcase"></i><a href="../../portfolioLaravel.html"><h2>Laravel</h2></a></li>
++        <li class="icon-box active"><i class="fa fa-code"></i><a href="../../portfolioFDE.html"><h2>FDE</h2></a></li>
++        <li class="icon-box"><i class="fa fa-file-text-o"></i><a href="../../cv.html"><h2>CV</h2></a></li>
++        <li class="icon-box"><i class="fa fa-envelope-open"></i><a href="../../contact.html"><h2>Contact</h2></a></li>
++    </ul>
++    <nav role="navigation" class="d-block d-lg-none">
++        <div id="menuToggle">
++            <input type="checkbox" />
++            <span></span><span></span><span></span>
++            <ul class="list-unstyled" id="menu">
++                <li><a href="../../index.html"><i class="fa fa-home"></i><span>Home</span></a></li>
++                <li><a href="../../about.html"><i class="fa fa-user"></i><span>About</span></a></li>
++                <li><a href="../../portfolioIOS.html"><i class="fa fa-folder-open"></i><span>IOS</span></a></li>
++                <li><a href="../../portfolioFlutter.html"><i class="fa fa-folder-open"></i><span>Flutter</span></a></li>
++                <li><a href="../../portfolioLaravel.html"><i class="fa fa-folder-open"></i><span>Laravel</span></a></li>
++                <li class="active"><a href="../../portfolioFDE.html"><i class="fa fa-folder-open"></i><span>FDE</span></a></li>
++                <li><a href="../../cv.html"><i class="fa fa-file-text-o"></i><span>CV</span></a></li>
++                <li><a href="../../contact.html"><i class="fa fa-envelope-open"></i><span>Contact</span></a></li>
++            </ul>
++        </div>
++    </nav>
++</header>
++<!-- Header Ends -->
++
++<!-- Page Title Starts -->
++<section class="title-section text-left text-sm-center revealator-slideup revealator-once revealator-delay1">
++    <h1><span>ANMG HR Copilot</span></h1>
++    <span class="title-bg">Portfolio</span>
++</section>
++<!-- Page Title Ends -->
++
++<!-- Main Content Starts -->
++<section class="main-content revealator-slideup revealator-once revealator-delay1">
++    <div class="container">
++        <div class="row">
++            <article class="col-12">
++                <div class="meta open-sans-font">
++                    <span class="date"><i class="fa fa-calendar"></i> 2026</span>
++                    <span><i class="fa fa-tag"></i> FDE case study &middot; Saudi healthcare HR</span>
++                    <span><i class="fa fa-flask"></i> Synthetic data only</span>
++                </div>
++
++                <img src="../../img/projects/anmg-hr-copilot.svg" class="img-fluid" alt="ANMG HR Policy Copilot — Agentic RAG for a fictional Saudi hospital network">
++
++                <h1 class="text-uppercase text-capitalize mt-4">ANMG HR Policy Copilot</h1>
++
++                <div class="blog-excerpt open-sans-font pb-5">
++                    <p>
++                        <em>
++                            An independent Forward Deployed Engineering portfolio project. Al Noor Medical Group (ANMG)
++                            is a fictional three-branch Saudi hospital network; every policy, employee and figure is
++                            synthetic. The software, agent, security layer and evaluation harness genuinely run — this
++                            is not a real client and not a production system.
++                        </em>
++                    </p>
++
++                    <h3>The problem</h3>
++                    <p>
++                        HR across the Riyadh Main, Jeddah and Dammam branches maintains policy documents for annual,
++                        sick, Hajj and maternity leave, Eid and public holidays, payroll and GOSI, end-of-service
++                        benefits, Iqama and onboarding, Saudization (Nitaqat), benefits and conduct. Employees still
++                        ask the same questions because the right policy is hard to find, keyword search is noisy, and
++                        generic chatbots invent policy details. Some questions also need fresh Saudi regulations that
++                        the internal knowledge base may not contain.
++                    </p>
++
++                    <h3>The solution</h3>
++                    <p>
++                        A <strong>LangGraph Agentic RAG</strong> copilot answers from Al Noor's private HR knowledge
++                        first. Each question is routed (HR policy vs. casual chat), retrieved from a private
++                        <strong>Qdrant</strong> knowledge base, and the evidence is <strong>graded</strong> before an
++                        answer is generated. Only when the internal evidence is weak does the agent fall back to
++                        <strong>Tavily</strong> web search, grade that evidence, and label the answer as external
++                        information that requires HR validation. Weak queries are rewritten and retried, and the agent
++                        stops with an honest "insufficient evidence" answer rather than hallucinating. The full
++                        decision trace is shown in the UI and stored for audit.
++                    </p>
++
++                    <h3>Security and leak prevention</h3>
++                    <p>
++                        The part I care most about in enterprise HR: sensitive data must not leak. A dependency-free
++                        guardrail layer wraps the request. It <strong>blocks prompt-injection and secret-extraction
++                        attempts</strong>, <strong>redacts PII and secrets</strong> (email, phone, SSN, IBAN, card via
++                        Luhn, API keys) before anything reaches the third-party LLM, <strong>screens uploaded documents
++                        at ingestion</strong> so raw PII is never indexed, blocks system-prompt leakage on output, and
++                        writes every guardrail decision to a security audit table.
++                    </p>
++
++                    <h3>Evaluation</h3>
++                    <p>
++                        An evaluation harness mixes guardrail cases (injection, secret extraction, PII redaction) with
++                        live agent cases (routing, private-KB source, groundedness keywords, PII-leak detection,
++                        latency). Latest synthetic run: <strong>14/14 passed with zero PII leaks</strong>, plus an
++                        8/8 guardrail unit test suite. These are reproducible checks on synthetic data, not field
++                        results from a real hospital.
++                    </p>
++
++                    <h3>What is simulated vs. genuinely built</h3>
++                    <p>
++                        Simulated: the hospital network, branches, employees and the illustrative Saudi HR figures.
++                        Genuinely built: the FastAPI service, LangGraph agent, Qdrant retrieval, Groq LLM calls, local
++                        HuggingFace embeddings, the security layer, the audit trail and the evaluation harness. Saudi
++                        Labor Law, GOSI, Nitaqat and PDPL are described for realism; this is not legal or HR advice.
++                    </p>
++
++                    <h3>Links</h3>
++                    <p>
++                        <!-- Replace the repo link with the exact GitHub URL for this project when published. -->
++                        Code: <a href="https://github.com/mhamdimno">github.com/mhamdimno</a><br>
++                        Related project — Tawseem (Saudi insurance-claims reconciliation):
++                        <a href="../tawseem/index.html">read the case study</a><br>
++                        Tawseem on GitHub:
++                        <a href="https://github.com/mhamdimno/tawseem" target="_blank" rel="noopener">github.com/mhamdimno/tawseem</a><br>
++                        Full portfolio:
++                        <a href="https://github.com/mhamdimno/mywebsite" target="_blank" rel="noopener">github.com/mhamdimno/mywebsite</a>
++                    </p>
++
++                    <p class="stack">
++                        <strong>Stack:</strong> Python, LangGraph, FastAPI, Qdrant, Groq (gpt-oss-20b),
++                        HuggingFace all-MiniLM-L6-v2, Tavily, SQLite, HTML/CSS/JS, Docker.
++                    </p>
++                </div>
++            </article>
++        </div>
++    </div>
++</section>
++<!-- Main Content Ends -->
++
++<!-- Template JS Files -->
++<script src="../../js/jquery-3.5.0.min.js"></script>
++<script src="../../js/preloader.min.js"></script>
++<script src="../../js/fm.revealator.jquery.min.js"></script>
++<script src="../../js/imagesloaded.pkgd.min.js"></script>
++<script src="../../js/jquery.magnific-popup.min.js"></script>
++<script src="../../js/utils.js"></script>
++<script src="../../js/main.js"></script>
++</body>
++</html>
+-- 
+2.54.0 (Apple Git-157)
+

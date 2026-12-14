@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "/opt/homebrew/Caskroom/miniforge/base/envs/myenv/bin/python",
+  "python.terminal.activateEnvironment": true
+}
