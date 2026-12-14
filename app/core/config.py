@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     qdrant_collection: str = "fde-hr-policy-rag"
     qdrant_namespace: str = ""
     qdrant_local_path: str = ""
+    auto_seed: bool = True
+    rate_limit_per_hour: int = 40
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     openai_model: str = "gpt-4o-mini"
     groq_api_key: str = ""

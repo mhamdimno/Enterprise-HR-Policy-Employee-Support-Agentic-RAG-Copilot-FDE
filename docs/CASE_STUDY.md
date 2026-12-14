@@ -74,11 +74,25 @@ Latest synthetic run: **14/14 passed, 0 PII leaks** (`evals/report.json`). Guard
 
 These are reproducible checks on synthetic data — they prove the logic and the safety behaviour, not real-world field accuracy.
 
-## 7. Technology
+## 7. Deployment
+
+The app ships as a production-shaped container (`Dockerfile`):
+
+- CPU-only torch, embedding model baked in, non-root user, healthcheck
+- embedded Qdrant with the sample KB seeded on first boot (no external DB needed)
+- per-IP rate limiting on `/api/chat`; ingestion disabled unless a strong `ADMIN_API_KEY` is set
+
+Free hosting used: **Hugging Face Spaces (Docker)** — 2 vCPU / 16 GB RAM, public URL.
+`deploy/deploy_hf.py` creates the Space and sets the API keys as secrets; a Render
+blueprint (`deploy/render.yaml`) is included as an alternative. Vercel is not
+suitable: serverless functions cannot run `torch`/`sentence-transformers` or hold
+an embedded vector index.
+
+## 8. Technology
 
 Python · LangGraph · FastAPI · Qdrant · Groq (`openai/gpt-oss-20b`) · HuggingFace `all-MiniLM-L6-v2` (local embeddings) · Tavily · SQLite · HTML/CSS/JS · Docker.
 
-## 8. What is simulated vs. genuinely built
+## 9. What is simulated vs. genuinely built
 
 | Simulated / synthetic | Genuinely implemented |
 |---|---|
@@ -88,7 +102,7 @@ Python · LangGraph · FastAPI · Qdrant · Groq (`openai/gpt-oss-20b`) · Huggi
 
 Saudi Labor Law, GOSI, Nitaqat and PDPL are described for realism; this is **not** legal or HR advice.
 
-## 9. Limitations and next steps
+## 10. Limitations and next steps
 
 - Policies are synthetic and illustrative; a real deployment needs legal/HR sign-off.
 - Guardrails are regex/heuristic based; production would add a classifier and a policy engine.
@@ -96,14 +110,14 @@ Saudi Labor Law, GOSI, Nitaqat and PDPL are described for realism; this is **not
 - Add retrieval metrics (precision@k, groundedness scoring) and a larger eval set.
 - Consider Arabic-language retrieval and answer generation.
 
-## 10. Lessons learned
+## 11. Lessons learned
 
 - In regulated domains, **evidence grading and refusal** matter more than fluent answers.
 - Security must be **layered** — input, context, output and ingestion — not just a prompt.
 - A **visible trace** and audit trail build trust with HR and compliance.
 - Synthetic data keeps a portfolio project safe to share while still exercising the full engineering surface.
 
-## 11. Links
+## 12. Links
 
 - Tawseem — AI insurance-claims reconciliation (Saudi healthcare): https://github.com/mhamdimno/tawseem
 - Portfolio / website: https://github.com/mhamdimno/mywebsite

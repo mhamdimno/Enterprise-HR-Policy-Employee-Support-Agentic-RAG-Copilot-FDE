@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from fastapi import APIRouter, UploadFile, File, HTTPException, Header
+from fastapi import APIRouter, UploadFile, File, HTTPException, Header, Request
 from langchain_core.documents import Document
 from pydantic import BaseModel, Field
 
@@ -8,12 +8,17 @@ from app.core.config import get_settings
 from app.rag.workflow import ask
 from app.rag.vectorstore import add_documents
 from app.security.guardrails import check_input, check_output, scan_document
+from app.security.ratelimit import RateLimiter
 from app.services.audit import write_audit, write_security_event
+from app.services.bootstrap import vector_count
 from app.services.ingestion import load_file, chunk_documents, SUPPORTED
 
 router = APIRouter(prefix="/api")
 
 settings = get_settings()
+limiter = RateLimiter(limit=settings.rate_limit_per_hour)
+
+DEFAULT_ADMIN_KEY = "change-me-in-production"
 
 BLOCKED_REPLY = (
     "I can't help with that request. Please ask an HR policy or employee-support question."
@@ -26,7 +31,24 @@ class ChatRequest(BaseModel):
 
 @router.get("/health")
 def health():
-    return {"status": "ok", "service": settings.app_name}
+    try:
+        vectors = vector_count()
+    except Exception:  # noqa: BLE001 - health must never fail hard
+        vectors = -1
+    return {
+        "status": "ok",
+        "service": settings.app_name,
+        "vectors": vectors,
+        "embedding_model": settings.embedding_model,
+        "rate_limit_per_hour": settings.rate_limit_per_hour,
+    }
+
+
+def _client_key(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
 
 
 @router.get("/security")
@@ -37,11 +59,20 @@ def security_status():
         "redact_pii": settings.security_redact_pii,
         "redact_before_llm": settings.security_redact_before_llm,
         "max_input_chars": settings.security_max_input_chars,
+        "rate_limit_per_hour": settings.rate_limit_per_hour,
     }
 
 
 @router.post("/chat")
-def chat(payload: ChatRequest):
+def chat(payload: ChatRequest, request: Request):
+    allowed, _remaining, retry_after = limiter.check(_client_key(request))
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Rate limit reached for this demo. Please try again later.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
     input_guard = check_input(payload.question)
     if input_guard.action != "allow":
         write_security_event("input", input_guard.summary(), payload.question)
@@ -90,6 +121,11 @@ def chat(payload: ChatRequest):
 
 @router.post("/ingest")
 async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default="")):
+    if settings.app_env == "production" and settings.admin_api_key == DEFAULT_ADMIN_KEY:
+        raise HTTPException(
+            status_code=503,
+            detail="Ingestion is disabled: set a strong ADMIN_API_KEY to enable uploads.",
+        )
     if x_admin_key != settings.admin_api_key:
         raise HTTPException(status_code=401, detail="Invalid admin key")
     suffix = Path(file.filename or "").suffix.lower()

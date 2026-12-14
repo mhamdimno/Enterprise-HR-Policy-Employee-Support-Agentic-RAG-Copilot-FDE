@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: anmg-hr-copilot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: QDRANT_LOCAL_PATH
+        value: /tmp/qdrant
+      - key: RATE_LIMIT_PER_HOUR
+        value: "40"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: ADMIN_API_KEY
+        generateValue: true

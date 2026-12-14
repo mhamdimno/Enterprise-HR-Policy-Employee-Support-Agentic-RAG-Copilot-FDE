@@ -159,10 +159,13 @@ anmg-hr-policy-copilot/
 │   ├── rag/vectorstore.py     # Qdrant + local embeddings
 │   ├── rag/workflow.py        # LangGraph agent
 │   ├── security/guardrails.py # security + leak layer
+│   ├── security/ratelimit.py  # public-demo rate limiting
 │   ├── services/audit.py      # query + security audit
+│   ├── services/bootstrap.py  # seed KB on first boot
 │   ├── services/ingestion.py
 │   └── main.py
 ├── data/sample_kb/            # synthetic Saudi HR policies
+├── deploy/                    # free deployment kit (HF Spaces, Render)
 ├── evals/                     # dataset + evaluation harness + report
 ├── static/                    # css + js
 ├── templates/index.html
@@ -206,6 +209,25 @@ HF_HUB_OFFLINE=1 python run.py
 ```
 
 Open `http://127.0.0.1:8080` (docs at `/docs`).
+
+### Deploy free (Docker)
+
+The app is a stateful FastAPI service, so it needs a container host — a Vercel
+serverless function cannot run `torch` + a vector index. Ready-made free options:
+
+```bash
+# Hugging Face Spaces (free CPU, recommended) — creates the Space and sets secrets
+hf auth login
+python deploy/deploy_hf.py
+```
+
+- **Hugging Face Spaces (Docker)** — self-contained: embedded Qdrant, sample KB seeded on boot,
+  embedding model baked into the image. See [deploy/README.md](deploy/README.md).
+- **Render** — [deploy/render.yaml](deploy/render.yaml) blueprint (free plan; 512 MB RAM is tight).
+- **Any Docker host** — `docker build -t anmg-hr-copilot .` then run on port 7860.
+
+The image is production-shaped: CPU-only torch, non-root user, healthcheck, rate-limited
+`/api/chat`, and ingestion disabled unless a strong `ADMIN_API_KEY` is set.
 
 ## 10. Demo scenarios
 

@@ -1,14 +1,35 @@
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Version control / editors
 .git
 .gitignore
 .vscode
+.idea
+.DS_Store
+*.swp
+
+# Python caches / virtualenvs
 __pycache__
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*.egg-info
+.pytest_cache
 venv
 .venv
 env
-.pytest_cache
+build
+dist
+
+# Tests, reports and demo assets (not needed at runtime)
 tests
+evals
+docs
+portfolio_update
+
+# Runtime state
+data/audit.db
+data/qdrant
+uploads
 *.log
