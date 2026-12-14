@@ -48,7 +48,7 @@ def main() -> None:
     for r in (150, 210, 270):
         draw.ellipse(
             [W - 250 - r, 40 - r, W - 250 + r, 40 + r],
-            outline=(255, 255, 255, 30),
+            outline=(28, 92, 82),
             width=2,
         )
 
@@ -73,18 +73,23 @@ def main() -> None:
     for label in badges:
         f = font("Arial.ttf", 20)
         tw = draw.textlength(label, font=f)
-        rounded(draw, [x, 392, x + tw + 44, 444], radius=26, fill=(255, 255, 255, 28))
-        draw.text((x + 22, 405), label, font=f, fill=SOFT)
+        rounded(draw, [x, 392, x + tw + 44, 444], radius=26,
+                fill=(19, 70, 62), outline=(52, 211, 153), width=1)
+        draw.text((x + 22, 405), label, font=f, fill=(209, 250, 229))
         x += tw + 60
 
     # Chat bubble motif (right).
-    bx0, by0, bx1, by1 = 760, 300, 1090, 470
-    rounded(draw, [bx0, by0, bx1, by1], radius=26, fill=(255, 255, 255, 240))
-    rounded(draw, [bx0 - 6, by0 - 6, bx1 + 6, by1 + 6], radius=30, outline=(52, 211, 153, 160), width=3)
-    draw.text((bx0 + 28, by0 + 34), "Annual leave?", font=font("Arial.ttf", 22), fill=(15, 76, 67))
-    rounded(draw, [bx0 + 28, by0 + 84, bx1 - 28, by1 - 26], radius=16, fill=(15, 76, 67))
-    draw.text((bx0 + 46, by0 + 98), "21 days", font=font("Arial Bold.ttf", 34), fill=ACCENT)
-    draw.text((bx0 + 46, by0 + 140), "30 after 5 years", font=font("Arial.ttf", 19), fill=SOFT)
+    bx0, by0, bx1, by1 = 760, 292, 1090, 492
+    rounded(draw, [bx0, by0, bx1, by1], radius=26, fill=(255, 255, 255, 242))
+    rounded(draw, [bx0 - 6, by0 - 6, bx1 + 6, by1 + 6], radius=30,
+            outline=(52, 211, 153, 160), width=3)
+    draw.text((bx0 + 28, by0 + 30), "Annual leave?", font=font("Arial.ttf", 22),
+              fill=(15, 76, 67))
+    rounded(draw, [bx0 + 28, by0 + 78, bx1 - 28, by1 - 24], radius=16, fill=(15, 76, 67))
+    draw.text((bx0 + 46, by0 + 92), "21 days", font=font("Arial Bold.ttf", 32),
+              fill=(52, 211, 153))
+    draw.text((bx0 + 46, by0 + 134), "30 after 5 years of service",
+              font=font("Arial.ttf", 17), fill=(167, 243, 208))
 
     # Footer.
     draw.text((80, 548), "Synthetic demo  ·  Al Noor Medical Group (fictional)",
